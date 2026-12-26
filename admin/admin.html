@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الإدارة | نبضة تك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+<script type="module" src="js/dashboard.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="../index.html">
+<span class="brand-icon">N</span>
+<span>نبضة <b>تك</b><small>لوحة الإدارة</small></span>
+</a>
+<div class="side-label">القائمة الرئيسية</div>
+<a class="side-link active" href="#overview"><span>▦</span> نظرة عامة</a>
+<a class="side-link" href="#productsSection"><span>▣</span> إدارة المنتجات</a>
+<a class="side-link" href="#ordersSection"><span>▤</span> إدارة الطلبات</a>
+<div class="sidebar-bottom">
+<a href="../index.html">← العودة إلى المتجر</a>
+<small>Admin Dashboard · v1.0</small>
+</div>
+</aside>
+
+<div class="main-shell">
+
+<header class="topbar">
+<button id="sidebarToggle" class="icon-button" aria-label="طي القائمة">☰</button>
+<button id="mobileMenu" class="icon-button mobile-only" aria-label="فتح القائمة">☰</button>
+
+<div class="top-title">
+<span class="eyebrow">مساحة الإدارة</span>
+<h1>لوحة التحكم</h1>
+</div>
+
+<div class="top-actions">
+<label class="top-search">
+<span>⌕</span>
+<input id="globalSearch" type="search" placeholder="بحث سريع..." aria-label="بحث سريع في المنتجات والطلبات">
+</label>
+<span id="apiMode" class="api-badge">جارٍ الاتصال...</span>
+<button id="themeToggle" class="icon-button" aria-label="تبديل الوضع الليلي">◐</button>
+<div class="admin-avatar">م</div>
+<div class="admin-name"><b>مدير المتجر</b><small>Administrator</small></div>
+</div>
+</header>
+
+<main class="content">
+
+<div id="loadingState" class="state-panel">
+<span class="spinner"></span> جارٍ تحميل بيانات المتجر...
+</div>
+
+<div id="errorState" class="state-panel error" hidden></div>
+
+<div id="dashboardContent" hidden>
+
+<section id="overview">
+
+<div class="welcome-row">
+<div>
+<h2>مرحباً بك 👋</h2>
+<p>إليك ملخص أداء متجر نبضة تك.</p>
+</div>
+<button id="refreshBtn" class="outline-button">↻ تحديث البيانات</button>
+</div>
+
+<div class="stats-grid">
+<article class="stat-card">
+<div class="stat-icon green">▣</div>
+<span>إجمالي المنتجات</span>
+<strong id="totalProducts">0</strong>
+<small>منتجات المتجر</small>
+</article>
+
+<article class="stat-card">
+<div class="stat-icon blue">▤</div>
+<span>إجمالي الطلبات</span>
+<strong id="totalOrders">0</strong>
+<small>كل الطلبات المسجلة</small>
+</article>
+
+<article class="stat-card">
+<div class="stat-icon gold">₪</div>
+<span>إجمالي المبيعات</span>
+<strong id="totalSales">0 ₪</strong>
+<small>باستثناء الطلبات الملغاة</small>
+</article>
+
+<article class="stat-card">
+<div class="stat-icon red">◷</div>
+<span>طلبات قيد الانتظار</span>
+<strong id="pendingOrders">0</strong>
+<small>تحتاج إلى متابعة</small>
+</article>
+</div>
+
+<div class="overview-grid">
+
+<section class="panel chart-panel">
+<div class="panel-heading">
+<div>
+<h3>المبيعات خلال آخر 7 أيام</h3>
+<p>قيمة الطلبات حسب تاريخ إنشائها</p>
+</div>
+<span class="panel-icon">▥</span>
+</div>
+<div id="salesChart" class="sales-chart"></div>
+</section>
+
+<section class="panel inventory-panel">
+<div class="panel-heading">
+<div>
+<h3>حالة المخزون</h3>
+<p>تنبيه عند انخفاض الكمية عن 5</p>
+</div>
+<span class="panel-icon warning">!</span>
+</div>
+<div class="inventory-number">
+<strong id="lowStockCount">0</strong>
+<span>منتجات بمخزون منخفض</span>
+</div>
+<a href="#productsSection" class="subtle-link">مراجعة المنتجات ←</a>
+</section>
+
+</div>
+
+<section class="panel table-panel">
+<div class="panel-heading">
+<div>
+<h3>أحدث الطلبات</h3>
+<p>آخر خمس عمليات شراء</p>
+</div>
+<a href="#ordersSection" class="subtle-link">عرض جميع الطلبات ←</a>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>رقم الطلب</th>
+<th>العميل</th>
+<th>الإجمالي</th>
+<th>الحالة</th>
+<th>التاريخ</th>
+</tr>
+</thead>
+<tbody id="recentOrders"></tbody>
+</table>
+</div>
+</section>
+
+</section>
+
+<!-- إدارة المنتجات -->
+<section id="productsSection" class="management-section">
+
+<div class="section-title">
+<div>
+<span class="eyebrow">كتالوج المتجر</span>
+<h2>إدارة المنتجات</h2>
+<p>إضافة المنتجات وتعديلها وحذفها ومتابعة المخزون.</p>
+</div>
+
+<div class="product-header-actions">
+<button id="addProductBtn" class="primary-button">＋ إضافة منتج</button>
+
+<!-- زر تصدير المنتجات الجديد -->
+<button id="exportProductsBtn" type="button" class="outline-button">
+⇩ تصدير المنتجات CSV
+</button>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="filters-row">
+<input id="productSearch" placeholder="ابحث باسم المنتج..." aria-label="بحث المنتجات">
+
+<select id="productCategory">
+<option value="all">كل التصنيفات</option>
+<option>هواتف</option>
+<option>سماعات</option>
+<option>إيربودز</option>
+<option>إكسسوارات</option>
+</select>
+
+<select id="stockFilter">
+<option value="all">كل حالات المخزون</option>
+<option value="available">متوفر</option>
+<option value="low">مخزون منخفض (&lt; 5)</option>
+<option value="out">نفد المخزون</option>
+</select>
+
+<select id="productSort">
+<option value="default">الترتيب الافتراضي</option>
+<option value="priceAsc">السعر: الأقل أولاً</option>
+<option value="priceDesc">السعر: الأعلى أولاً</option>
+<option value="qtyAsc">الكمية: الأقل أولاً</option>
+<option value="qtyDesc">الكمية: الأعلى أولاً</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>المنتج</th>
+<th>التصنيف</th>
+<th>السعر</th>
+<th>الكمية</th>
+<th>التوفر</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="productsBody"></tbody>
+</table>
+</div>
+
+<div id="productPagination" class="pagination"></div>
+
+</div>
+</section>
+
+<!-- إدارة الطلبات -->
+<section id="ordersSection" class="management-section">
+
+<div class="section-title">
+<div>
+<span class="eyebrow">متابعة المبيعات</span>
+<h2>إدارة الطلبات</h2>
+<p>عرض تفاصيل الطلب وتحديث حالته.</p>
+</div>
+
+<button id="exportCsv" class="outline-button">⇩ تصدير CSV</button>
+</div>
+
+<div class="panel">
+
+<div class="filters-row">
+<input id="orderSearch" placeholder="ابحث برقم الطلب أو اسم العميل..." aria-label="بحث الطلبات">
+
+<select id="orderStatusFilter">
+<option value="all">كل الحالات</option>
+<option>Pending</option>
+<option>Processing</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>رقم الطلب</th>
+<th>العميل</th>
+<th>الإجمالي</th>
+<th>الحالة</th>
+<th>التاريخ</th>
+<th>التفاصيل</th>
+</tr>
+</thead>
+<tbody id="ordersBody"></tbody>
+</table>
+</div>
+
+<div id="orderPagination" class="pagination"></div>
+
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- نافذة إضافة وتعديل المنتجات -->
+<dialog id="productModal" class="modal">
+<form id="productForm">
+
+<div class="modal-heading">
+<div>
+<span class="eyebrow">كتالوج المتجر</span>
+<h2 id="productModalTitle">إضافة منتج جديد</h2>
+</div>
+<button type="button" id="closeProductModal" class="icon-button" aria-label="إغلاق">×</button>
+</div>
+
+<input type="hidden" id="productId">
+
+<div class="form-grid">
+
+<label>اسم المنتج
+<input id="productName" required minlength="2" placeholder="مثال: سماعة لاسلكية">
+</label>
+
+<label>رابط صورة المنتج
+<input id="productImage" type="url" required placeholder="https://...">
+</label>
+
+<label>السعر (شيكل)
+<input id="productPrice" type="number" min="0.01" step="0.01" required>
+</label>
+
+<label>التصنيف
+<select id="productCategoryInput">
+<option>هواتف</option>
+<option>سماعات</option>
+<option>إيربودز</option>
+<option>إكسسوارات</option>
+</select>
+</label>
+
+<label>الكمية المتوفرة
+<input id="productQuantity" type="number" min="0" step="1" required>
+</label>
+
+<label class="check-label">
+<input id="productAvailable" type="checkbox" checked> المنتج متاح للبيع
+</label>
+
+<label class="full">الوصف
+<textarea id="productDescription" rows="3"></textarea>
+</label>
+
+</div>
+
+<div class="modal-actions">
+<button type="button" id="cancelProduct" class="outline-button">إلغاء</button>
+<button class="primary-button" type="submit">حفظ المنتج</button>
+</div>
+
+</form>
+</dialog>
+
+<!-- نافذة تفاصيل الطلب -->
+<dialog id="orderModal" class="modal">
+
+<div class="modal-heading">
+<div>
+<span class="eyebrow">معلومات الطلب</span>
+<h2>تفاصيل الطلب</h2>
+</div>
+<button type="button" id="closeOrderModal" class="icon-button" aria-label="إغلاق">×</button>
+</div>
+
+<div id="orderDetails"></div>
+
+<label class="status-label">
+تحديث حالة الطلب
+<select id="orderStatusSelect">
+<option>Pending</option>
+<option>Processing</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+</label>
+
+<div class="modal-actions">
+<button id="saveOrderStatus" class="primary-button">حفظ الحالة</button>
+</div>
+
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

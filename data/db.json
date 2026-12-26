@@ -1,0 +1,201 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "هاتف Nova X Pro",
+      "category": "هواتف",
+      "price": 120,
+      "quantity": 8,
+      "available": true,
+      "description": "هاتف ذكي بتصميم أنيق وأداء مناسب للاستخدام اليومي.",
+      "thumbnail": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=80",
+      "tag": "من لوحة التحكم"
+    },
+    {
+      "id": 2,
+      "title": "هاتف Galaxy S",
+      "category": "هواتف",
+      "price": 1590,
+      "quantity": 3,
+      "available": true,
+      "description": "تجربة استخدام سلسة مع كاميرا مميزة وتصميم عصري.",
+      "thumbnail": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80",
+      "tag": "جديد"
+    },
+    {
+      "id": 3,
+      "title": "سماعة رأس لاسلكية",
+      "category": "سماعات",
+      "price": 220,
+      "quantity": 14,
+      "available": true,
+      "description": "سماعة مريحة بصوت واضح واتصال لاسلكي.",
+      "thumbnail": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",
+      "tag": "عرض خاص"
+    },
+    {
+      "id": 4,
+      "title": "إيربودز Air Mini",
+      "category": "إيربودز",
+      "price": 180,
+      "quantity": 0,
+      "available": false,
+      "description": "سماعات صغيرة وخفيفة مع علبة شحن عملية.",
+      "thumbnail": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80",
+      "tag": "مميز"
+    },
+    {
+      "id": 5,
+      "title": "ساعة ذكية Fit",
+      "category": "إكسسوارات",
+      "price": 260,
+      "quantity": 7,
+      "available": true,
+      "description": "ساعة ذكية لمتابعة النشاط اليومي والإشعارات.",
+      "thumbnail": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+      "tag": "جديد"
+    },
+    {
+      "id": 6,
+      "title": "شاحن سريع USB-C",
+      "category": "إكسسوارات",
+      "price": 55,
+      "quantity": 22,
+      "available": true,
+      "description": "شاحن سريع بحجم صغير مناسب للاستخدام اليومي.",
+      "thumbnail": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80",
+      "tag": "عملي"
+    },
+    {
+      "id": 7,
+      "title": "سماعة بلوتوث محمولة",
+      "category": "سماعات",
+      "price": 110,
+      "quantity": 4,
+      "available": true,
+      "description": "مكبر صوت محمول للاستمتاع بالموسيقى.",
+      "thumbnail": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80",
+      "tag": "من لوحة التحكم"
+    },
+    {
+      "id": 8,
+      "title": "كفر حماية شفاف",
+      "category": "إكسسوارات",
+      "price": 35,
+      "quantity": 35,
+      "available": true,
+      "description": "حماية يومية للهاتف مع تصميم شفاف وأنيق.",
+      "thumbnail": "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80",
+      "tag": "اقتصادي"
+    },
+    {
+      "id": 9,
+      "title": "إيربودز Pro",
+      "category": "إيربودز",
+      "price": 310,
+      "quantity": 6,
+      "available": true,
+      "description": "سماعات لاسلكية بتصميم مريح وجودة صوت ممتازة.",
+      "thumbnail": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=700&q=80",
+      "tag": "الأكثر طلباً"
+    },
+    {
+      "id": 10,
+      "title": "حامل هاتف مكتبي",
+      "category": "إكسسوارات",
+      "price": 45,
+      "quantity": 2,
+      "available": true,
+      "description": "حامل ثابت لمشاهدة الفيديو وإجراء المكالمات.",
+      "thumbnail": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=700&q=80",
+      "tag": "عملي"
+    },
+    {
+      "id": 11,
+      "title": "سماعة ألعاب",
+      "category": "سماعات",
+      "price": 290,
+      "quantity": 9,
+      "available": true,
+      "description": "سماعة ألعاب مريحة مع ميكروفون وصوت واضح.",
+      "thumbnail": "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=700&q=80",
+      "tag": "للألعاب"
+    },
+    {
+      "id": 12,
+      "title": "هاتف ذكي Lite",
+      "category": "هواتف",
+      "price": 790,
+      "quantity": 11,
+      "available": true,
+      "description": "خيار عملي يجمع بين التصميم الجميل والسعر المناسب.",
+      "thumbnail": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80",
+      "tag": "سعر مناسب"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "customerName": "أحمد محمد",
+      "email": "ahmad@example.com",
+      "phone": "0590000001",
+      "address": "غزة - الرمال",
+      "payment": "الدفع عند الاستلام",
+      "status": "Processing",
+      "total": 1510,
+      "createdAt": "2026-12-20T10:30:00.000Z",
+      "items": [
+        {
+          "id": 1,
+          "title": "هاتف Nova X Pro",
+          "price": 1290,
+          "quantity": 1
+        },
+        {
+          "id": 3,
+          "title": "سماعة رأس لاسلكية",
+          "price": 220,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "customerName": "سارة علي",
+      "email": "sara@example.com",
+      "phone": "0590000002",
+      "address": "النصيرات - المخيم",
+      "payment": "الدفع عند الاستلام",
+      "status": "Processing",
+      "total": 360,
+      "createdAt": "2026-12-21T12:00:00.000Z",
+      "items": [
+        {
+          "id": 4,
+          "title": "إيربودز Air Mini",
+          "price": 180,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "customerName": "محمد خالد",
+      "email": "m.khaled@example.com",
+      "phone": "0590000003",
+      "address": "دير البلح",
+      "payment": "تحويل تجريبي",
+      "status": "Delivered",
+      "total": 310,
+      "createdAt": "2026-12-22T09:15:00.000Z",
+      "items": [
+        {
+          "id": 9,
+          "title": "إيربودز Pro",
+          "price": 310,
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

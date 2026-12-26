@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نبضة تك - متجر الهواتف والسماعات والإكسسوارات">
+  <title>نبضة تك | متجر الإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-icon">N</span><span>نبضة <b>تك</b><small>كل التقنية بين يديك</small></span></a>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+  <nav class="main-nav" id="mainNav"><a class="active" href="index.html">الرئيسية</a><a href="#products">المنتجات</a><a href="wishlist.html">المفضلة <span class="nav-count" id="wishCount">0</span></a><a href="#contact">تواصل معنا</a></nav>
+  <div class="nav-actions"><a class="text-link auth-link" id="authLink" href="login.html">دخول / حساب جديد</a><span id="userGreeting" class="user-greeting" hidden></span><button id="logoutBtn" class="text-link" hidden>خروج</button><a class="cart-button" href="checkout.html">🛒 <span>السلة</span><b id="cartCount">0</b></a></div>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-content"><div class="hero-copy"><span class="eyebrow">مرحباً بك في نبضة تك</span><h1>تقنيتك المفضلة،<br><em>أقرب إليك.</em></h1><p>اكتشف أحدث الهواتف والسماعات والإكسسوارات بأسعار مناسبة وجودة تثق بها.</p><a class="primary-btn" href="#products">تسوق الآن <span>←</span></a><div class="hero-points"><span>✓ منتجات مختارة</span><span>✓ أسعار منافسة</span><span>✓ تجربة سهلة</span></div></div>
+<div class="hero-visual"><div class="glow"></div><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=900&q=85" alt="هاتف ذكي"><div class="floating-card"><span>⚡</span><div><b>عروض مميزة</b><small>على منتجات مختارة</small></div></div></div></div></section>
+<section class="benefits"><div class="container benefit-grid"><div><span>🚚</span><p><b>توصيل سريع</b><small>لجميع المناطق</small></p></div><div><span>🔒</span><p><b>تسوق آمن</b><small>بياناتك بأمان</small></p></div><div><span>🎧</span><p><b>تنوع المنتجات</b><small>كل احتياجاتك التقنية</small></p></div><div><span>💬</span><p><b>دعم ومساعدة</b><small>نحن هنا لخدمتك</small></p></div></div></section>
+<section class="products-section section-space" id="products"><div class="container">
+  <div class="section-heading"><div><span class="eyebrow">تسوق حسب ذوقك</span><h2>منتجاتنا</h2><p>منتجات تقنية مختارة بعناية.</p></div><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></div></div>
+  <div class="toolbar"><div class="filters" id="categoryFilters"><button class="filter-btn active" data-category="الكل">الكل</button><button class="filter-btn" data-category="هواتف">هواتف</button><button class="filter-btn" data-category="سماعات">سماعات</button><button class="filter-btn" data-category="إيربودز">إيربودز</button><button class="filter-btn" data-category="إكسسوارات">إكسسوارات</button></div>
+  <label class="sort-label">ترتيب السعر <select id="sortSelect"><option value="default">الافتراضي</option><option value="low">من الأقل للأعلى</option><option value="high">من الأعلى للأقل</option></select></label></div>
+  <div class="loading-state" id="loadingState"><span class="spinner"></span> جارٍ تحميل المنتجات...</div><div class="error-state" id="errorState" hidden></div><div class="products-grid" id="productsGrid"></div><p class="no-results" id="noResults" hidden>لا توجد نتائج مطابقة. جرّب بحثاً آخر.</p>
+</div></section>
+<section class="about-section section-space"><div class="container about-wrap"><div class="about-mark">N<span>.</span></div><div><span class="eyebrow">نبذة عنا</span><h2>التقنية أصبحت أسهل</h2><p>نبضة تك متجر إلكتروني تجريبي يجمع الهواتف والسماعات والإكسسوارات في مكان واحد، مع تجربة تسوق بسيطة وسريعة.</p></div></div></section>
+<section class="contact-section section-space" id="contact"><div class="container contact-wrap"><div><span class="eyebrow">يسعدنا تواصلك</span><h2>هل لديك سؤال؟</h2><p>أرسل لنا رسالتك وسنكون سعداء بمساعدتك.</p><div class="contact-detail">✉ support@nabdah-tech.com</div><div class="contact-detail">☎ 059 000 0000</div></div><form id="contactForm" class="contact-form"><label>الاسم<input required placeholder="اكتب اسمك"></label><label>البريد الإلكتروني<input type="email" required placeholder="name@example.com"></label><label>رسالتك<textarea rows="4" required placeholder="كيف يمكننا مساعدتك؟"></textarea></label><button class="primary-btn">إرسال الرسالة</button><p id="contactMessage" class="form-message" role="status"></p></form></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-wrap"><a class="brand footer-brand" href="index.html"><span class="brand-icon">N</span><span>نبضة <b>تك</b><small>كل التقنية بين يديك</small></span></a><p>© 2026 نبضة تك. مشروع تدريبي.</p><a href="#home">العودة للأعلى ↑</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
